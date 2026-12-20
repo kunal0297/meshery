@@ -216,6 +216,7 @@ func fetchFilterPages(searchTerm string, fetch func(string) (*models.MesheryFilt
 			pageSize = page.PageSize
 			result.Page = page.Page
 			result.PageSize = page.PageSize
+			result.Filters = make([]*models.MesheryFilter, 0, len(page.Filters))
 		} else if page.PageSize != pageSize {
 			err := fmt.Errorf("filter search page size changed")
 			if strictFilterIDs {
